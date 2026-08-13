@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QA Personnel Levels & Roles</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 50px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        header h1 {
+            font-size: 2.8em;
+            margin-bottom: 10px;
+        }
+        
+        header p {
+            font-size: 1.2em;
+            opacity: 0.95;
+        }
+        
+        nav {
+            background: #f8f9fa;
+            padding: 15px;
+            border-bottom: 3px solid #2a5298;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+        
+        nav a {
+            color: #2a5298;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+        
+        nav a:hover {
+            color: #1e3c72;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .section {
+            margin-bottom: 50px;
+        }
+        
+        .section h2 {
+            color: #1e3c72;
+            font-size: 2.2em;
+            margin-bottom: 30px;
+            padding-bottom: 10px;
+            border-bottom: 4px solid #2a5298;
+        }
+        
+        .personnel-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .personnel-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f0f4f8 100%);
+            border-left: 6px solid #2a5298;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .personnel-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.15);
+        }
+        
+        .personnel-card.level-1 {
+            border-left-color: #28a745;
+        }
+        
+        .personnel-card.level-2 {
+            border-left-color: #ffc107;
+        }
+        
+        .personnel-card.level-3 {
+            border-left-color: #17a2b8;
+        }
+        
+        .personnel-card.level-4 {
+            border-left-color: #dc3545;
+        }
+        
+        .personnel-card.level-5 {
+            border-left-color: #6f42c1;
+        }
+        
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .level-badge {
+            background: #2a5298;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 25px;
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+        
+        .level-1 .level-badge {
+            background: #28a745;
+        }
+        
+        .level-2 .level-badge {
+            background: #ffc107;
+            color: #333;
+        }
+        
+        .level-3 .level-badge {
+            background: #17a2b8;
+        }
+        
+        .level-4 .level-badge {
+            background: #dc3545;
+        }
+        
+        .level-5 .level-badge {
+            background: #6f42c1;
+        }
+        
+        .card-header h3 {
+            color: #1e3c72;
+            font-size: 1.5em;
+            margin: 0;
+        }
+        
+        .subsection {
+            margin-bottom: 20px;
+        }
+        
+        .subsection-title {
+            color: #2a5298;
+            font-weight: bold;
+            font-size: 1.1em;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .subsection-title::before {
+            content: "▸";
+            font-weight: bold;
+        }
+        
+        .subsection-content {
+            background: white;
+            padding: 15px;
+            border-radius: 6px;
+            line-height: 1.8;
+            font-size: 0.95em;
+        }
+        
+        .daily-activities {
+            background: #e7f3ff;
+            border-left: 4px solid #2a5298;
+        }
+        
+        .responsibilities {
+            background: #fff3e0;
+            border-left: 4px solid #ffc107;
+        }
+        
+        .work-stage {
+            background: #e0f2f1;
+            border-left: 4px solid #17a2b8;
+        }
+        
+        .tools-used {
+            background: #f3e5f5;
+            border-left: 4px solid #6f42c1;
+        }
+        
+        ul, ol {
+            margin-left: 15px;
+            margin-top: 8px;
+        }
+        
+        li {
+            margin-bottom: 8px;
+            line-height: 1.7;
+        }
+        
+        .tool-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .tool-tag {
+            background: #2a5298;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 500;
+        }
+        
+        .hierarchy-section {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+        
+        .hierarchy-diagram {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .hierarchy-level {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 5px solid #2a5298;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .hierarchy-level h4 {
+            color: #1e3c72;
+            margin-bottom: 8px;
+            font-size: 1.1em;
+        }
+        
+        .hierarchy-level p {
+            color: #555;
+            font-size: 0.95em;
+        }
+        
+        .stage-map {
+            background: #f9f9f9;
+            padding: 25px;
+            border-radius: 8px;
+            border: 2px solid #2a5298;
+            margin-bottom: 30px;
+        }
+        
+        .stage-map h3 {
+            color: #1e3c72;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .stage-timeline {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        
+        .stage-item {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .stage-item h4 {
+            margin-bottom: 10px;
+        }
+        
+        .stage-item p {
+            font-size: 0.9em;
+            opacity: 0.95;
+        }
+        
+        .key-differences {
+            background: #fff9e6;
+            padding: 25px;
+            border-radius: 8px;
+            border-left: 5px solid #ffc107;
+            margin-bottom: 30px;
+        }
+        
+        .key-differences h3 {
+            color: #1e3c72;
+            margin-bottom: 15px;
+        }
+        
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .comparison-table th {
+            background: #2a5298;
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        .comparison-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .comparison-table tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+        
+        footer {
+            background: #f8f9fa;
+            padding: 25px;
+            text-align: center;
+            color: #666;
+            border-top: 1px solid #dee2e6;
+        }
+        
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+            
+            nav {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .personnel-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .stage-timeline {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>👥 QA Personnel Levels & Roles</h1>
+            <p>Hierarchy, Responsibilities, Work Stations, and Daily Activities in QA/QC</p>
+        </header>
+        
+        <nav>
+            <a href="#overview">Overview</a>
+            <a href="#hierarchy">Hierarchy</a>
+            <a href="#personnel">Personnel Details</a>
+            <a href="#workstations">Work Stations</a>
+            <a href="#comparison">Comparison</a>
+        </nav>
+        
+        <div class="content">
+            <!-- Overview Section -->
+            <div class="section" id="overview">
+                <h2>📊 QA Personnel Structure Overview</h2>
+                <p style="font-size: 1.05em; line-height: 1.9; margin-bottom: 20px;">
+                    The QA (Quality Assurance) and QC (Quality Control) departments are critical to manufacturing and production excellence. Different levels of personnel work collaboratively, from entry-level inspectors performing routine checks to senior managers overseeing entire quality systems. Each level has distinct responsibilities, works at specific production stations, and utilizes specialized QA tools tailored to their role.
+                </p>
+            </div>
+            
+            <!-- Hierarchy Section -->
+            <div class="section" id="hierarchy">
+                <h2>🏢 Personnel Hierarchy</h2>
+                <div class="hierarchy-section">
+                    <div class="hierarchy-diagram">
+                        <div class="hierarchy-level">
+                            <h4>Level 5: Quality Manager / Director</h4>
+                            <p>Top management overseeing entire QA/QC strategy, policy setting, and organizational alignment</p>
+                        </div>
+                        <div style="text-align: center; color: #2a5298; font-weight: bold;">↓</div>
+                        <div class="hierarchy-level">
+                            <h4>Level 4: QA/QC Engineer or Senior Inspector</h4>
+                            <p>Technical leadership, process improvement, audit leadership, and team supervision</p>
+                        </div>
+                        <div style="text-align: center; color: #2a5298; font-weight: bold;">↓</div>
+                        <div class="hierarchy-level">
+                            <h4>Level 3: Inspector / QC Specialist</h4>
+                            <p>Field-based inspection, data collection, and technical problem-solving at production lines</p>
+                        </div>
+                        <div style="text-align: center; color: #2a5298; font-weight: bold;">↓</div>
+                        <div class="hierarchy-level">
+                            <h4>Level 2: Quality Technician / Assistant Inspector</h4>
+                            <p>Support inspection, routine checks, and data recording under supervision</p>
+                        </div>
+                        <div style="text-align: center; color: #2a5298; font-weight: bold;">↓</div>
+                        <div class="hierarchy-level">
+                            <h4>Level 1: QA/QC Operator / Checker</h4>
+                            <p>Entry-level routine inspections, basic tests, and quality checking on production floor</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Detailed Personnel Cards -->
+            <div class="section" id="personnel">
+                <h2>👔 Detailed Personnel Roles & Responsibilities</h2>
+                
+                <div class="personnel-grid">
+                    <!-- Level 1 Card -->
+                    <div class="personnel-card level-1">
+                        <div class="card-header">
+                            <span class="level-badge">LEVEL 1</span>
+                            <h3>QA/QC Operator</h3>
+                        </div>
+                        
+                        <div class="subsection">
+                            <div class="subsection-title">Position Details</div>
+                            <div class="subsection-content">
+                                <strong>Title Variations:</strong> Quality Checker, Inspector Trainee, Production Checker, Line Checker
+                                <br><strong>Experience Level:</strong> Entry-level (0-2 years)
+                                <br><strong>Education:</strong> High School Diploma or equivalent
+                            </div>
+                        </div>
+                        
+                        <div class="subsection">
+                            <div class="subsection-title daily-activities">Daily Activities</div>
+                            <div class="subsection-content daily-activities">
+                                <ul>
+                                    <li>Perform visual inspections on products at assembly line</li>
+                                    <li>Check for defects, damages, and dimension variations</li>
+                                    <li>Record inspection results on check sheets and forms</li>
+                                    <li>Operate basic measurement tools (rulers, calipers, gauges)</li>
+                                    <li>Count and verify product quantities</li>
+                                    <li>Remove or flag defective items</li>
+                                    <li>Keep workstation clean and organized</li>
+                                    <li>Report issues to supervisors immediately</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="subsection">
+                            <div class="subsection-title responsibilities">Key Responsibilities</div>
+                            <div class="subsection-content responsibilities">
+                                <ul>
+                                    <li>Ensure products meet basic quality standards</li>
+                                    <li>Prevent defective items from moving to next station</li>
+                                    <li>Maintain accurate inspection records</li>
+                                    <li>Follow standardized procedures consistently</li>
+                                    <li>Report defects with details and location information</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="subsection">
+                            <div class="subsection-title work-stage">Work Stations</div>
+                            <div class="subsection-content work-stage">
+                                <ul>
+                                    <li><strong>Receiving Area:</strong> Incoming material inspection</li>
+                                    <li><strong>Assembly Line:</strong> In-process quality checks</li>
+                                    <li><strong>Packaging Area:</strong> Final product inspection</li>
+                                    <li><strong>Sorting Station:</strong> Defect classification</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="subsection">
+                            <div class="subsection-title tools-used">Common QA Tools Used</div>
+                            <div class="tool-list">
+                                <span class="tool-tag">Check Sheet</span>
+                                <span class="tool-tag">Measuring Tape</span>
+                                <span class="tool-tag">Calipers</span>
+                                <span class="tool-tag">Gauges</span>
+                                <span class="tool-tag">Visual Standards</span>
+                                <span class="tool-tag">Defect Register</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Level 2 Card -->
+                    <div class="personnel-card level-2">
+                        <div class="card-header">
+                            <span class="level-badge">LEVEL 2</span>
+                            <h3>Quality Technician</h3>
+                        </div>
+                        
+                        <div class="subsection">
+                            <div class="subsection-title">Position Details</div>
+                            <div class="subsection-content">
+                                <strong>Title Variations:</strong> Assistant Inspector, Junior QC Specialist, Inspection Technician
+                                <br><strong>Experience Level:</strong> 2-5 years
+                                <br><strong>Education:</strong> Diploma or vocational training in quality/manufacturing
+                            </div>
+                        </div>
+                        
+                        <div class="subsection">
+                            <div class="subsection-title daily-activities">Daily Activities</div>
+                            <div class="subsection-content daily-activities">
+                                <ul>
+                                    <li>Conduct detailed inspections using specialized equipment</li>
+                                    <li>Perform dimensional and functional testing</li>
+                                    <li>Record and analyze inspection data</li>
+                                    <li>Create first-pass yield reports</li>
+                                    <li>Assist operators in troubleshooting quality issues</li>
+                                    <li>Participate in problem-solving meetings</li>
+                                    <li>Train Level 1 operators on inspection techniques</li>
+                                    <li>Maintain and calibrate inspection equipment</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="subsection">
+                            <div class="subsection-title responsibilities">Key Responsibilities</div>
+                            <div class="subsection-content responsibilities">
+                                <ul>
+                                    <li>Ensure consistent quality according to specifications</li>
+                                    <li>Collect accurate and detailed quality data</li>
+                                    <li>Support operators and Level 1 staff</li>
+                                    <li>Track quality trends and create reports</li>
+                                    <li>Assist in implementing corrective actions</li>
+                                    <li>Basic data analysis and trending</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="subsection">
+                            <div class="subsection-title work-stage">Work Stations</div>
+                            <div class="subsection-content work-stage">
+                                <ul>
+                                    <li><strong>Incoming Inspection:</strong> Supplier quality verification</li>
+                                    <li><strong>In-Process Areas:</strong> Multiple line monitoring</li>
+                                    <li><strong>Final Quality Lab:</strong> Advanced testing</li>
+                                    <li><strong>Rework Station:</strong> Defect analysis</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="subsection">
+                            <div class="subsection-title tools-used">Common QA Tools Used</div>
+                            <div class="tool-list">
+                                <span class="tool-tag">Check Sheets</span>
+                                <span class="tool-tag">Control Charts</span>
+                                <span class="tool-tag">CMM (Coordinate Measuring Machine)</span>
+                                <span class="tool-tag">Digital Calipers</span>
+                                <span class="tool-tag">Micrometer</span>
+                                <span class="tool-tag">Excel Spreadsheets</span>
+                                <span class="tool-tag">Defect Tracking Database</span>
+                                <span class="tool-tag">Histogram</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Level 3 Card -->
+                    <div class="personnel-card level-3">
+                        <div class="card-header">
+                            <span class="level-badge">LEVEL 3</span>
+                            <h3>QC Inspector / Specialist</h3>
+                        </div>
+                        
+                        <div class="subsection">
+                            <div class="subsection-title">Position Details</div>
+                            <div class="subsection-content">
+                                <strong>Title Variations:</strong> Senior QC Inspector, Quality Assurance Specialist, Process Inspector
+                                <br><strong>Experience Level:</strong> 5-10 years
+                                <br><strong>Education:</strong> Diploma/Bachelor in Quality, Engineering, or related field
+                            </div>
+                        </div>
+                        
+                        <div class="subsection">
+                            <div class="subsection-title daily-activities">Daily Activities</div>
+                            <div class="subsection-content daily-activities">
+                                <ul>
+                                    <li>Lead comprehensive inspections and audits</li>
+                                    <li>Analyze quality data using statistical methods</li>
+                                    <li>Conduct root cause analysis for defects</li>
+                                    <li>Develop and implement corrective actions</li>
+                                    <li>Create quality reports and dashboards</li>
+                                    <li>Supervise Level 1 & 2 staff activities</li>
+                                    <li>Participate in process improvement projects</li>
+                                    <li>Coordinate with production on quality issues</li>
+                                    <li>Recommend process changes and optimizations</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="subsection">
+                            <div class="subsection-title responsibilities">Key Responsibilities</div>
+                            <div class="subsection-content responsibilities">
+                                <ul>
+                                    <li>Overall quality of assigned product lines/areas</li>
+                                    <li>Data analysis, trending, and forecasting</li>
+                                    <li>Lead improvement initiatives and projects</li>
+                                    <li>Root cause analysis and corrective actions</li>
+                                    <li>Team supervision and training</li>
+                                    <li>Quality system compliance and documentation</li>
+                                    <li>Customer complaint investigation</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="subsection">
+                            <div class="subsection-title work-stage">Work Stations</div>
+                            <div class="subsection-content work-stage">
+                                <ul>
+                                    <li><strong>All Production Areas:</strong> Comprehensive monitoring</li>
+                                    <li><strong>Quality Lab:</strong> Advanced testing and analysis</li>
+                                    <li><strong>Quality Office:</strong> Data analysis and reporting</li>
+                                    <li><strong>Meeting Rooms:</strong> Cross-functional collaboration</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="subsection">
+                            <div class="subsection-title tools-used">Common QA Tools Used</div>
+                            <div class="tool-list">
+                                <span class="tool-tag">Control Charts (SPC)</span>
+                                <span class="tool-tag">Pareto Analysis</span>
+                                <span class="tool-tag">Fish Bone Diagram</span>
+                                <span class="tool-tag">5 Why Analysis</span>
+                                <span class="tool-tag">FMEA</span>
+                                <span class="tool-tag">Process Flowcharts</span>
+                                <span class="tool-tag">Excel / BI Tools</span>
+                                <span class="tool-tag">Statistical Software</span>
+                                <span class="tool-tag">Quality Management System (QMS)</span>
+                                <span class="tool-tag">CMM</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Level 4 Card -->
+                    <div class="personnel-card level-4">
+                        <div class="card-header">
+                            <span class="level-badge">LEVEL 4</span>
+                            <h3>QA/QC Engineer</h3>
+                        </div>
+                        
+                        <div class="subsection">
+                            <div class="subsection-title">Position Details</div>
+                            <div class="subsection-content">
+                                <strong>Title Variations:</strong> Senior Quality Engineer, Quality Systems Engineer, Process Engineer
+                                <br><strong>Experience Level:</strong> 10+ years
+                                <br><strong>Education:</strong> Bachelor/Master in Quality Engineering or equivalent
+                            </div>
+                        </div>
+                        
+                        <div class="subsection">
+                            <div class="subsection-title daily-activities">Daily Activities</div>
+                            <div class="subsection-content daily-activities">
+                                <ul>
+                                    <li>Design and implement quality systems and procedures</                                    
+                                    <li>Conduct design FMEA and process FMEA</li>
+                                    <li>Perform statistical analysis and six sigma projects</li>
+                                    <li>Lead internal and external audits</li>
+                                    <li>Manage supplier quality and vendor performance</li>
+                                    <li>Set quality standards and specifications</li>
+                                    <li>Mentor and develop Level 3 and below staff</li>
+                                    <li>Develop training materials and protocols</li>
+                                    <li>Manage quality-related budgets and resources</li>
+                                    <li>Coordinate with product development and operations</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="subsection">
+                            <div class="subsection-title responsibilities">Key Responsibilities</div>
+                            <div class="subsection-content responsibilities">
+                                <ul>
+                                    <li>Quality system design and continuous improvement</li>
+                                    <li>Statistical process control and capability analysis</li>
+                                    <li>Supplier quality management</li>
+                                    <li>Process validation and optimization</li>
+                                    <li>Regulatory compliance and documentation</li>
+                                    <li>Team leadership and technical mentoring</li>
+                                    <li>Strategic quality initiatives</li>
+                                    <li>Incident investigation and preventive action</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="subsection">
+                            <div class="subsection-title work-stage">Work Stations</div>
+                            <div class="subsection-content work-stage">
+                                <ul>
+                                    <li><strong>Quality Engineering Office:</strong> Design and planning</li>
+                                    <li><strong>All Production Areas:</strong> Audit and verification</li>
+                                    <li><strong>Supplier Facilities:</strong> Supplier quality audits</li>
+                                    <li><strong>Quality Lab:</strong> Equipment and method validation</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="subsection">
+                            <div class="subsection-title tools-used">Common QA Tools Used</div>
+                            <div class="tool-list">
+                                <span class="tool-tag">Minitab / JMP</span>
+                                <span class="tool-tag">FMEA</span>
+                                <span class="tool-tag">DOE (Design of Experiments)</span>
+                                <span class="tool-tag">Six Sigma</span>
+                                <span class="tool-tag">Lean Tools</span>
+                                <span class="tool-tag">Process Capability (Cpk/Pp)</span>
+                                <span class="tool-tag">Quality Management Systems</span>
+                                <span class="tool-tag">Advanced SPC</span>
+                                <span class="tool-tag">Audit Checklists</span>
+                                <span class="tool-tag">BI & Data Analytics Tools</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Level 5 Card -->
+                    <div class="personnel-card level-5">
+                        <div class="card-header">
+                            <span class="level-badge">LEVEL 5</span>
+                            <h3>Quality Manager / Director</h3>
+                        </div>
+                        
+                        <div class="subsection">
+                            <div class="subsection-title">Position Details</div>
+                            <div class="subsection-content">
+                                <strong>Title Variations:</strong> Head of Quality, Quality Assurance Director, VP of Quality
+                                <br><strong>Experience Level:</strong> 15+ years
+                                <br><strong>Education:</strong> Master's degree preferred; MBA or engineering background
+                            </div>
+                        </div>
+                        
+                        <div class="subsection">
+                            <div class="subsection-title daily-activities">Daily Activities</div>
+                            <div class="subsection-content daily-activities">
+                                <ul>
+                                    <li>Set quality vision and strategic objectives</li>
+                                    <li>Develop and approve quality policies</li>
+                                    <li>Review key quality metrics and KPIs</li>
+                                    <li>Lead senior management meetings</li>
+                                    <li>Oversee quality budgets and resources</li>
+                                    <li>Manage customer quality complaints and escalations</li>
+                                    <li>Interface with executive leadership and customers</li>
+                                    <li>Direct major quality improvement programs</li>
+                                    <li>Ensure regulatory and standard compliance (ISO, FDA, etc.)</li>
+                                    <li>Oversee team performance and development</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="subsection">
+                            <div class="subsection-title responsibilities">Key Responsibilities</div>
+                            <div class="subsection-content responsibilities">
+                                <ul>
+                                    <li>Overall organizational quality performance</li>
+                                    <li>Quality strategy and continuous improvement programs</li>
+                                    <li>Quality policy and system management</li>
+                                    <li>Compliance with regulatory requirements</li>
+                                    <li>Quality budget and resource allocation</li>
+                                    <li>Team building and organizational development</li>
+                                    <li>Customer satisfaction and complaint resolution</li>
+                                    <li>Quality culture and training programs</li>
+                                    <li>Risk management and incident prevention</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="subsection">
+                            <div class="subsection-title work-stage">Work Stations</div>
+                            <div class="subsection-content work-stage">
+                                <ul>
+                                    <li><strong>Executive Office:</strong> Strategic planning</li>
+                                    <li><strong>Conference Rooms:</strong> Management meetings</li>
+                                    <li><strong>Production Floor:</strong> Periodic visits and audits</li>
+                                    <li><strong>Customer Sites:</strong> Client relationships and audits</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="subsection">
+                            <div class="subsection-title tools-used">Common QA Tools Used</div>
+                            <div class="tool-list">
+                                <span class="tool-tag">Balanced Scorecard</span>
+                                <span class="tool-tag">Executive Dashboards</span>
+                                <span class="tool-tag">Strategic Planning Tools</span>
+                                <span class="tool-tag">Budget Planning</span>
+                                <span class="tool-tag">Quality Strategy Frameworks</span>
+                                <span class="tool-tag">Risk Management</span>
+                                <span class="tool-tag">Change Management</span>
+                                <span class="tool-tag">Business Intelligence</span>
+                                <span class="tool-tag">Audit Programs</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Work Stations Map -->
+            <div class="section" id="workstations">
+                <h2>🏭 Work Stations & Positioning</h2>
+                <div class="stage-map">
+                    <h3>Production Flow & QA Personnel Placement</h3>
+                    <div class="stage-timeline">
+                        <div class="stage-item">
+                            <h4>1️⃣ Receiving / Incoming</h4>
+                            <p><strong>Level 1, 2, 3</strong><br>Material inspection, supplier verification</p>
+                        </div>
+                        <div class="stage-item">
+                            <h4>2️⃣ Raw Material Storage</h4>
+                            <p><strong>Level 2</strong><br>Storage condition monitoring, inventory checks</p>
+                        </div>
+                        <div class="stage-item">
+                            <h4>3️⃣ Production / Assembly</h4>
+                            <p><strong>Level 1, 2, 3</strong><br>In-process inspections, real-time monitoring</p>
+                        </div>
+                        <div class="stage-item">
+                            <h4>4️⃣ Testing / Lab</h4>
+                            <p><strong>Level 2, 3, 4</strong><br>Advanced testing, validation, analysis</p>
+                        </div>
+                        <div class="stage-item">
+                            <h4>5️⃣ Rework / Repair</h4>
+                            <p><strong>Level 2, 3</strong><br>Defect analysis, rework verification</p>
+                        </div>
+                        <div class="stage-item">
+                            <h4>6️⃣ Packaging</h4>
+                            <p><strong>Level 1, 2</strong><br>Final inspections, packaging verification</p>
+                        </div>
+                        <div class="stage-item">
+                            <h4>7️⃣ Finished Goods</h4>
+                            <p><strong>Level 2, 3</strong><br>Final audit, documentation, release</p>
+                        </div>
+                        <div class="stage-item">
+                            <h4>8️⃣ Quality Office</h4>
+                            <p><strong>Level 3, 4, 5</strong><br>Data analysis, reporting, strategy</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Comparison Table -->
+            <div class="section" id="comparison">
+                <h2>📋 Personnel Comparison Matrix</h2>
+                <div class="key-differences">
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th>Aspect</th>
+                                <th>Level 1</th>
+                                <th>Level 2</th>
+                                <th>Level 3</th>
+                                <th>Level 4</th>
+                                <th>Level 5</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Title</strong></td>
+                                <td>QA/QC Operator</td>
+                                <td>Quality Technician</td>
+                                <td>QC Inspector</td>
+                                <td>QA Engineer</td>
+                                <td>Quality Manager</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Experience</strong></td>
+                                <td>0-2 years</td>
+                                <td>2-5 years</td>
+                                <td>5-10 years</td>
+                                <td>10+ years</td>
+                                <td>15+ years</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Primary Focus</strong></td>
+                                <td>Visual inspection</td>
+                                <td>Data collection</td>
+                                <td>Analysis & troubleshooting</td>
+                                <td>System design</td>
+                                <td>Strategy & leadership</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Decision Level</strong></td>
+                                <td>Operational (Accept/Reject)</td>
+                                <td>Tactical (Recommendations)</td>
+                                <td>Tactical (Improvements)</td>
+                                <td>Strategic (System Design)</td>
+                                <td>Strategic (Company Policy)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Typical Location</strong></td>
+                                <td>Production Line</td>
+                                <td>Line / Lab</td>
+                                <td>Multiple Areas</td>
+                                <td>Office / All Areas</td>
+                                <td>Executive Office</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Team Size</strong></td>
+                                <td>Individual</td>
+                                <td>2-3 people</td>
+                                <td>5-10 people</td>
+                                <td>20+ people</td>
+                                <td>50+ people</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Key Tools</strong></td>
+                                <td>Check sheets, Gauges</td>
+                                <td>Check sheets, Control charts</td>
+                                <td>SPC, FMEA, Pareto</td>
+                                <td>FMEA, DOE, Six Sigma</td>
+                                <td>Dashboards, Strategy</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Training Focus</strong></td>
+                                <td>On-the-job, SOP</td>
+                                <td>Equipment, Procedures</td>
+                                <td>Problem-solving, Tools</td>
+                                <td>Certification, Expertise</td>
+                                <td>Leadership, Management</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- Summary Section -->
+            <div class="section">
+                <h2>🎯 Key Insights & Best Practices</h2>
+                <div class="key-differences">
+                    <h3>Personnel Development Path</h3>
+                    <ul>
+                        <li><strong>Clear Career Progression:</strong> Advancement through levels typically requires additional experience, certifications, and education</li>
+                        <li><strong>Skill Specialization:</strong> Each level builds upon previous knowledge with increasing technical and leadership demands</li>
+                        <li><strong>Tool Mastery:</strong> Personnel typically master basic tools before moving to advanced statistical methods</li>
+                        <li><strong>Cross-training:</strong> Exposure to multiple work stations helps personnel understand end-to-end quality processes</li>
+                    </ul>
+                    
+                    <h3 style="margin-top: 25px;">Effective QA Team Structure</h3>
+                    <ul>
+                        <li><strong>Ratio Balance:</strong> Typical structure: 60% Level 1, 20% Level 2, 10% Level 3, 7% Level 4, 3% Level 5</li>
+                        <li><strong>Collaboration:</strong> Regular communication between levels ensures systematic problem-solving</li>
+                        <li><strong>Continuous Learning:</strong> Investment in training and certifications improves team capability</li>
+                        <li><strong>Tool Standardization:</strong> Common tools across levels improve consistency and communication</li>
+                        <li><strong>Documentation:</strong> Standard procedures ensure consistency regardless of personnel changes</li>
+                    </ul>
+                    
+                    <h3 style="margin-top: 25px;">Recommendations for Success</h3>
+                    <ul>
+                        <li>Ensure each level understands their specific responsibilities and boundaries</li>
+                        <li>Provide appropriate training and certifications for tools used at each level</li>
+                        <li>Create clear pathways for advancement and skill development</li>
+                        <li>Implement regular audits to verify compliance with QA procedures</li>
+                        <li>Use data from lower levels to inform decisions at higher levels</li>
+                        <li>Foster a culture of continuous improvement and open communication</li>
+                        <li>Balance specialized expertise with generalist understanding of total quality system</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>&copy; 2024 QA Personnel Guide | Quality Assurance & Quality Control Excellence</p>
+            <p>Last Updated: August 2024</p>
+        </footer>
+    </div>
+</body>
+</html>
